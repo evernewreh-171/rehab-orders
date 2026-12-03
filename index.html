@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>復健療程套餐參考</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, quick to scan — a reference card handed to a new attending
+   IDEA: the hospital's printed order-set sheet (醫令組套單) pinned beside the HIS screen
+   PICTURE: ruled order-set tables, one per package, codes set large like the HIS grid
+   COLOUR and TYPE: stone ground, black ink, brick accent for main billing codes; Schibsted Grotesk for codes, Noto Sans TC for text
+   LAYOUT: title + filter row, then stacked package sheets; general rules in a closing band */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#ece8e2);
+--mute:light-dark(#5d5852,#a59e95);--rule:light-dark(#d4cfc8,#3a3530);--acc:light-dark(#c8371e,#ef6a4f);
+--accbg:light-dark(#fbe9e5,#3a1e17);--opt:light-dark(#eef0ea,#262a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header h1{font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0 0 10px;text-wrap:balance;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:60ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.copy:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--panel);color:var(--ink);flex:1 1 220px;max-width:340px}
+.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:14px;margin-top:22px;overflow:hidden}
+.sh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;padding:20px 22px 14px;border-bottom:2px solid var(--ink)}
+.sh h2{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+.dept{font-size:13px;color:var(--mute);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.dx{padding:12px 22px 0;color:var(--mute);font-size:15px}
+.dx b{color:var(--ink);font-weight:500}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;background:light-dark(#f4f2ee,#1b1916)}
+td:first-child,th:first-child{padding-left:22px}
+.code{font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:18px;white-space:nowrap;letter-spacing:.01em}
+tr.main td{background:var(--accbg)}tr.main .code{color:var(--acc)}
+tr.opt td{background:var(--opt)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:6px;border:1px solid currentColor;white-space:nowrap;margin-left:6px}
+.en{color:var(--mute);font-size:14px}
+.sf{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px 22px 18px}
+.sf .seq{font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:17px}
+.sf .note{color:var(--mute);font-size:14px;flex:1 1 300px}
+.copy{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
+.empty{display:none;margin-top:24px;color:var(--mute)}
+.rules{border-top:2px solid var(--ink);margin-top:36px}
+.rules h2{font-size:22px;margin:0 0 12px}
+.rules ol{margin:0;padding-left:1.4em;max-width:72ch}.rules li{margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--rule)}
+footer{color:var(--mute);font-size:13px}
+.lk{display:inline-flex;align-items:center;text-decoration:none;border-color:var(--acc);color:var(--acc)}
+.sec{border-top:2px solid var(--ink);margin-top:40px;padding-top:24px}
+.sec h2{font-size:clamp(22px,3vw,28px);margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}.lead b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.sp{background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.sp .ph{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--rule)}
+.sp img{width:100%;height:100%;object-fit:contain}
+.sp .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.sp h3{margin:0;font-size:18px}
+.sp .bd .code{color:var(--acc);margin-top:auto;padding-top:8px}
+.sp .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.steps{max-width:72ch;padding-left:1.4em;margin:0 0 18px}.steps li{margin:6px 0}
+.shot{margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:10px;overflow-x:auto}
+.shot img{display:block;width:100%;min-width:760px;height:auto;border-radius:6px}
+.pick{background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--acc);border-radius:14px;padding:18px 22px;margin-top:22px}
+.pick h2{font-size:20px;margin:0 0 10px}.pick h3{font-size:16px;margin:0 0 4px}.pick p{margin:0}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 28px}
+.pick .code{font-size:16px;color:var(--acc)}
+h3.m{font-size:17px;margin:16px 0 6px}.mp{margin:0 0 10px;max-width:72ch}
+.shot figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 16px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td:first-child{padding-left:5.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--rule)}.sh,.dx,.sf{padding-left:16px;padding-right:16px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>營新醫院 復健療程套餐參考</h1>
+<p>本院門診常開立的物理治療／職能治療組合，依病名分類。每組先開主處置，再加上細項；細項不另計點數，已含在主處置內。</p>
+<div class="ctl" role="group" aria-label="依科別篩選">
+<button class="chip" data-f="all" aria-pressed="true">全部</button>
+<button class="chip" data-f="骨科" aria-pressed="false">骨科</button>
+<button class="chip" data-f="神經內科" aria-pressed="false">神經內科</button>
+<a class="chip lk" href="#splint">副木</a>
+<a class="chip lk" href="#his">醫師台開立方式</a>
+<input type="search" id="q" placeholder="搜尋病名或代號，例如 PTS8" aria-label="搜尋病名或代號">
+</div>
+<div class="legend"><span><i class="sw" style="background:var(--accbg)"></i>主處置（申報點數）</span><span><i class="sw" style="background:var(--panel)"></i>細項（含於主處置）</span><span><i class="sw" style="background:var(--opt)"></i>視情況加開或替代</span></div>
+<div class="pick">
+<h2>儀器選擇原則</h2>
+<div class="pk"><div><h3>電療</h3><p>大肌肉區（頸、肩、背、腰、大腿）→ <b class="code">PTS8</b> 向量干擾波<br>四肢末端（手、足）→ <b class="code">PTS9</b> 經皮神經電刺激 TENS</p></div>
+<div><h3>熱療</h3><p>一般 → <b class="code">PTS2</b> 治療性冷／熱敷<br>有燙傷者 → 一律改用 <b class="code">PTS3</b> 紅外線</p></div></div>
+</div>
+<div id="list"></div>
+<p class="empty" id="empty">找不到符合的套餐，請換個關鍵字。</p>
+
+<section class="sec" id="splint">
+<h2>副木申報代碼及參考樣式</h2>
+<p class="lead">每種副木有兩個申報代碼，<b>兩項須一起鍵入</b>。可直接鍵入，或在查詢視窗選「副木」類別勾選。</p>
+<div class="grid" id="sgrid"></div>
+</section>
+
+<section class="sec" id="his">
+<h2>醫師台開立方式</h2>
+<p class="lead">兩種方式都可以：<b>直接鍵入</b>代號，或用<b>查詢</b>從組套帶入。</p>
+<h3 class="m">方式一：直接鍵入</h3>
+<p class="mp">在處置區的「處置代號」欄直接輸入代號（例如 42005B、PTS2、PTS8），每列一項，先輸入主處置，再輸入細項。</p>
+<h3 class="m">方式二：查詢帶入</h3>
+<ol class="steps">
+<li>在下方處置區，點一下<b>「查詢」</b>欄位，開啟組套視窗（圖中箭頭處）。</li>
+<li>左欄選<b>「復健科」</b>。</li>
+<li>中欄選類別：<b>簡單治療-物理(B)</b>（42005B）、<b>中度治療-物理(B)</b>（42008B）、<b>複雜治療-物理(B)</b>，或 OT、ST、副木。</li>
+<li>右欄勾選要開的細項（標「刪」的項目已停用，請勿勾選），按<b>「存入」</b>帶回處置區。</li>
+
+</ol>
+<p class="mp">不論用哪種方式，開完後都請在備註欄補上治療部位。</p>
+<figure class="shot"><img src="his.jpg" alt="醫師台組套查詢畫面：左欄復健科、中欄簡單治療-物理(B)、右欄勾選細項" loading="lazy">
+<figcaption>醫師台組套查詢畫面：復健科 → 簡單治療-物理(B) → 勾選細項 → 存入</figcaption></figure>
+</section>
+
+<section class="rules">
+<div style="padding-top:24px">
+<h2>開立注意事項</h2>
+<ol>
+<li>主處置（42005B／42008B／43005B）才有申報點數，細項代號單價為 0，必須搭配主處置一起開立。</li>
+<li><b>備註欄請註明治療部位</b>，例如牽引填 C-spine 或 L-spine，熱敷、干擾波填 neck／back，TENS 填部位，例如 Rw,hand，方便治療師執行。</li>
+<li>劑量 1、成數 100、扣庫部門 OPD，系統預設即可。</li>
+<li>中風個案若同時需要 PT 與 OT，兩個主處置（42008B、43005B）分別開立，細項各自掛在對應的主處置之後。</li>
+<li>套餐為常用參考，實際內容請依病人評估結果調整。</li>
+</ol>
+</div>
+</section>
+</div></header>
+<footer class="band" style="padding-top:0"><div class="wrap">營新醫院 醫技部・復健科 整理｜如有疑問請洽復健科</div></footer>
+
+<script>
+{
+const P=[
+{id:"spine",dept:"骨科",name:"頸腰椎退化、椎間盤突出，伴隨神經症狀",
+dx:"例：頸椎／腰椎退化性關節炎、椎間盤突出、脊椎滑脫合併神經根病變、坐骨神經痛",
+rows:[
+{t:"main",c:"42005B",n:"簡單治療—中度（PT）",e:"",r:""},
+{t:"",c:"PTS1",n:"牽引",e:"Traction (Intermittent)",r:"註明 C-spine 或 L-spine"},
+{t:"",c:"PTS2",n:"治療性冷／熱敷",e:"Hot / Cold pack",r:"註明部位，如 neck、back"},
+{t:"",c:"PTS8",n:"向量干擾",e:"Interferential",r:"大肌肉區，註明部位，如 neck、back"},
+{t:"opt",c:"PTS9",n:"經皮神經電刺激",e:"TENS",r:"治療部位為手、足等四肢末端時，取代 PTS8"},
+{t:"opt",c:"PTS3",n:"紅外線",e:"Infrared",r:"有燙傷者，一律以此取代 PTS2"}],
+seq:"42005B + PTS1 + PTS2 + PTS8",note:"有神經壓迫症狀者加做牽引。"},
+{id:"msk",dept:"骨科",name:"單純肌肉骨骼痠痛，或不適合做牽引者",
+dx:"例：肌肉拉傷、肌筋膜疼痛、肩頸或下背痠痛，無神經症狀；或有神經症狀但不適合牽引者，如嚴重骨質疏鬆",
+rows:[
+{t:"main",c:"42005B",n:"簡單治療—中度（PT）",e:"",r:""},
+{t:"",c:"PTS2",n:"治療性冷／熱敷",e:"Hot / Cold pack",r:"註明部位"},
+{t:"",c:"PTS8",n:"向量干擾",e:"Interferential",r:"大肌肉區，註明部位"},
+{t:"opt",c:"PTS9",n:"經皮神經電刺激",e:"TENS",r:"治療部位為手、足等四肢末端時，取代 PTS8"},
+{t:"opt",c:"PTS3",n:"紅外線",e:"Infrared",r:"有燙傷者，一律以此取代 PTS2"},
+{t:"opt",c:"PTS5",n:"超音波",e:"Ultrasound",r:"有明確痛點時加開，註明部位"}],
+seq:"42005B + PTS2 + PTS8",note:"不做牽引（PTS1）；有明確痛點者，再加超音波 PTS5。"},
+{id:"stroke",dept:"神經內科",name:"中風偏癱",
+dx:"例：腦梗塞／腦出血後遺症、偏癱、偏側優勢側之癱瘓症候群",
+rows:[
+{t:"main",c:"42008B",n:"中度治療—中度（PT）",e:"",r:""},
+{t:"",c:"PTS9",n:"經皮神經電刺激",e:"TENS",r:"註明部位，如 Rw,hand"},
+{t:"",c:"PTM9",n:"肌力訓練",e:"Strengthening",r:""},
+{t:"",c:"PTM13",n:"姿態訓練",e:"Posture training",r:""},
+{t:"main",c:"43005B",n:"中度治療費（OT）—中度",e:"",r:""},
+{t:"",c:"OT5",n:"日常生活訓練",e:"ADL training",r:""},
+{t:"",c:"OT8",n:"上肢（下肢）功能訓練",e:"",r:""}],
+seq:"42008B + PTS9 + PTM9 + PTM13 ／ 43005B + OT5 + OT8",note:"PT 與 OT 各一個主處置，細項分別接在對應主處置之後。"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const list=document.getElementById('list'),q=document.getElementById('q'),empty=document.getElementById('empty');
+let f="all";
+const card=p=>`<article class="sheet" id="${p.id}">
+<div class="sh"><h2>${esc(p.name)}</h2><span class="dept">${esc(p.dept)}</span></div>
+<div class="dx">${esc(p.dx)}</div>
+<table class="stack"><thead><tr><th>處置代號</th><th>處置簡稱</th><th>備註</th></tr></thead><tbody>
+${p.rows.map(r=>`<tr class="${r.t}"><td><span class="code">${esc(r.c)}</span></td><td>${esc(r.n)}${r.e?` <span class="en">${esc(r.e)}</span>`:""}${r.t==="main"?'<span class="tag">主處置</span>':""}${r.t==="opt"?'<span class="tag">視情況</span>':""}</td><td>${esc(r.r)}</td></tr>`).join('')}
+</tbody></table>
+<div class="sf"><span class="seq">${esc(p.seq)}</span><span class="note">${esc(p.note)}</span></div>
+</article>`;
+const render=()=>{const k=q.value.trim().toLowerCase();
+const out=P.filter(p=>(f==="all"||p.dept===f)&&(!k||JSON.stringify(p).toLowerCase().includes(k)));
+list.innerHTML=out.map(card).join('');empty.style.display=out.length?'none':'block'};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+q.addEventListener('input',render);
+render();
+const S=[
+["手指伸展副木","Individual finger splint","43018C+43019C"],
+["長形對掌副木","Long opponens splint","43020C+43021C"],
+["短形對掌副木","Short opponens splint / Thumb spica","43022C+43023C"],
+["豎腕副木","Cock-up splint","43014C+43015C"],
+["手部固定／抗痙攣副木","Spasticity reduction splint","43016C+43017C"],
+["肩部固定副木","Shoulder splint","43037C+43038C"],
+["塑膠短腿固定副木（AFO）","AFO","43010C+43011C"],
+["塑膠短腿固定副木（PFO）","PFO","43010C+43011C"],
+["塑膠長腿固定副木","Resting long leg splint","43012C+43013C"]];
+const sg=document.getElementById('sgrid');
+sg.innerHTML=S.map((s,i)=>`<article class="sp"><div class="ph"><img src="s${i+1}.jpg" alt="${esc(s[0])}參考樣式" loading="lazy"></div>
+<div class="bd"><h3>${esc(s[0])}</h3><span class="en">${esc(s[1])}</span>
+<span class="code">${esc(s[2])}</span></div></article>`).join('');
+}
+</script>
+</body>
+</html>
