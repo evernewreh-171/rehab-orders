@@ -85,10 +85,9 @@ h3.m{font-size:17px;margin:16px 0 6px}.mp{margin:0 0 10px;max-width:72ch}
 <div class="ctl" role="group" aria-label="依科別篩選">
 <button class="chip" data-f="all" aria-pressed="true">全部</button>
 <button class="chip" data-f="骨科" aria-pressed="false">骨科</button>
-<button class="chip" data-f="神經內科" aria-pressed="false">神經內科</button>
+<button class="chip" data-f="神經內科" aria-pressed="false">中風</button>
 <a class="chip lk" href="#splint">副木</a>
 <a class="chip lk" href="#his">醫師台開立方式</a>
-<input type="search" id="q" placeholder="搜尋病名或代號，例如 PTS8" aria-label="搜尋病名或代號">
 </div>
 <div class="legend"><span><i class="sw" style="background:var(--accbg)"></i>主處置（申報點數）</span><span><i class="sw" style="background:var(--panel)"></i>細項（含於主處置）</span><span><i class="sw" style="background:var(--opt)"></i>視情況加開或替代</span></div>
 <div class="pick">
@@ -97,7 +96,7 @@ h3.m{font-size:17px;margin:16px 0 6px}.mp{margin:0 0 10px;max-width:72ch}
 <div><h3>熱療</h3><p>一般 → <b class="code">PTS2</b> 治療性冷／熱敷<br>有燙傷者 → 一律改用 <b class="code">PTS3</b> 紅外線</p></div></div>
 </div>
 <div id="list"></div>
-<p class="empty" id="empty">找不到符合的套餐，請換個關鍵字。</p>
+<p class="empty" id="empty">此分類目前沒有套餐。</p>
 
 <section class="sec" id="splint">
 <h2>副木申報代碼及參考樣式</h2>
@@ -127,6 +126,7 @@ h3.m{font-size:17px;margin:16px 0 6px}.mp{margin:0 0 10px;max-width:72ch}
 <div style="padding-top:24px">
 <h2>開立注意事項</h2>
 <ol>
+<li><b>複雜治療項目（如複雜治療-物理）僅能由復健科醫師開立</b>，其他科醫師請開立簡單或中度治療。</li>
 <li>主處置（42005B／42008B／43005B）才有申報點數，細項代號單價為 0，必須搭配主處置一起開立。</li>
 <li><b>備註欄請註明治療部位</b>，例如牽引填 C-spine 或 L-spine，熱敷、干擾波填 neck／back，TENS 填部位，例如 Rw,hand，方便治療師執行。</li>
 <li>劑量 1、成數 100、扣庫部門 OPD，系統預設即可。</li>
@@ -174,7 +174,7 @@ rows:[
 seq:"42008B + PTS9 + PTM9 + PTM13 ／ 43005B + OT5 + OT8",note:"PT 與 OT 各一個主處置，細項分別接在對應主處置之後。"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const list=document.getElementById('list'),q=document.getElementById('q'),empty=document.getElementById('empty');
+const list=document.getElementById('list'),empty=document.getElementById('empty');
 let f="all";
 const card=p=>`<article class="sheet" id="${p.id}">
 <div class="sh"><h2>${esc(p.name)}</h2><span class="dept">${esc(p.dept)}</span></div>
@@ -184,11 +184,10 @@ ${p.rows.map(r=>`<tr class="${r.t}"><td><span class="code">${esc(r.c)}</span></t
 </tbody></table>
 <div class="sf"><span class="seq">${esc(p.seq)}</span><span class="note">${esc(p.note)}</span></div>
 </article>`;
-const render=()=>{const k=q.value.trim().toLowerCase();
-const out=P.filter(p=>(f==="all"||p.dept===f)&&(!k||JSON.stringify(p).toLowerCase().includes(k)));
+const render=()=>{
+const out=P.filter(p=>f==="all"||p.dept===f);
 list.innerHTML=out.map(card).join('');empty.style.display=out.length?'none':'block'};
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
-q.addEventListener('input',render);
 render();
 const S=[
 ["手指伸展副木","Individual finger splint","43018C+43019C"],
